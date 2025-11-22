@@ -1,0 +1,198 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Yoiki Fancafe Design System */
+
+@layer base {
+  :root {
+    --background: 20 14% 97%;
+    --foreground: 20 14% 15%;
+
+    --card: 20 14% 99%;
+    --card-foreground: 20 14% 15%;
+
+    --popover: 20 14% 99%;
+    --popover-foreground: 20 14% 15%;
+
+    --primary: 12 76% 61%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 25 15% 92%;
+    --secondary-foreground: 20 14% 25%;
+
+    --muted: 25 15% 94%;
+    --muted-foreground: 20 14% 46%;
+
+    --accent: 12 76% 95%;
+    --accent-foreground: 12 76% 20%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 25 15% 88%;
+    --input: 25 15% 88%;
+    --ring: 12 76% 61%;
+
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background: linear-gradient(135deg, #fef7f0 0%, #fdf9f4 50%, #fef2f4 100%);
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glass-effect {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  
+  .hover-lift {
+    @apply transition-all duration-200 ease-out;
+  }
+  
+  .cozy-shadow {
+    box-shadow: 0 4px 20px rgba(244, 131, 74, 0.1);
+  }
+  
+  /* Mobile-optimized utilities */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .mobile-padding {
+    @apply px-3 sm:px-4 lg:px-6;
+  }
+  
+  .mobile-margin {
+    @apply mb-4 sm:mb-6 lg:mb-8;
+  }
+  
+  .mobile-text {
+    @apply text-sm sm:text-base;
+  }
+  
+  .mobile-heading {
+    @apply text-lg sm:text-xl lg:text-2xl;
+  }
+  
+  .mobile-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-6;
+  }
+  
+  .mobile-flex {
+    @apply flex flex-col sm:flex-row gap-3 sm:gap-4;
+  }
+  
+  /* Line clamping for mobile */
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+  
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  
+  /* 절제된 애니메이션 */
+  .subtle-bounce {
+    animation: subtle-bounce 2s infinite;
+  }
+  
+  .gentle-pulse {
+    animation: gentle-pulse 3s ease-in-out infinite;
+  }
+  
+  /* 2D 느낌 강화 */
+  .flat-card {
+    @apply shadow-sm border border-gray-200;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  
+  .flat-button {
+    @apply shadow-none border-2 border-current;
+    transition: all 0.15s ease-out;
+  }
+  
+  .flat-button:hover {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Mobile safe area support */
+  .safe-area-inset {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  /* Improve tap highlights for mobile */
+  .mobile-tap {
+    -webkit-tap-highlight-color: rgba(244, 131, 74, 0.1);
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  
+  /* Hide scrollbars */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes subtle-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes gentle-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* 모션 감소 설정 존중 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

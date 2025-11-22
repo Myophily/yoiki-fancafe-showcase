@@ -1,0 +1,81 @@
+name = "yoiki"
+compatibility_date = "2024-12-09"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = ".vercel/output/static"
+
+# D1 Database Configuration
+# Replace with your actual database ID from Cloudflare dashboard
+[[d1_databases]]
+binding = "DB"
+database_name = "yoiki-db"
+database_id = "your-dev-database-id-here"
+migrations_dir = "./drizzle/migrations"
+
+# Environment Variables (Development)
+# NOTE: Sensitive keys (CLERK_SECRET_KEY, API tokens) should be set in Cloudflare Pages dashboard
+[vars]
+NODE_ENV = "development"
+NEXT_PUBLIC_APP_URL = "http://localhost:8080"
+NEXT_PUBLIC_API_URL = "http://localhost:8080/api"
+NEXT_PUBLIC_CLERK_SIGN_IN_URL = "/sign-in"
+NEXT_PUBLIC_CLERK_SIGN_UP_URL = "/sign-up"
+NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL = "/"
+NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL = "/"
+NEXT_PUBLIC_CLERK_AFTER_SIGN_OUT_URL = "/"
+NEXT_PUBLIC_GA_MEASUREMENT_ID = "your-ga-measurement-id"
+
+# Production Environment
+[env.production]
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "yoiki-db-production"
+database_id = "your-production-database-id-here"
+migrations_dir = "./drizzle/migrations"
+
+[env.production.vars]
+NODE_ENV = "production"
+NEXT_PUBLIC_APP_URL = "https://your-domain.com"
+NEXT_PUBLIC_API_URL = "https://your-domain.com/api"
+NEXT_PUBLIC_CLERK_SIGN_IN_URL = "/sign-in"
+NEXT_PUBLIC_CLERK_SIGN_UP_URL = "/sign-up"
+NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL = "/"
+NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL = "/"
+NEXT_PUBLIC_CLERK_AFTER_SIGN_OUT_URL = "/"
+# Set NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY in Cloudflare Pages dashboard
+NEXT_PUBLIC_GA_MEASUREMENT_ID = "your-ga-measurement-id"
+
+# Preview Environment
+[env.preview]
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "yoiki-db-preview"
+database_id = "your-preview-database-id-here"
+migrations_dir = "./drizzle/migrations"
+
+[env.preview.vars]
+NODE_ENV = "preview"
+NEXT_PUBLIC_APP_URL = "https://preview.your-domain.com"
+NEXT_PUBLIC_API_URL = "https://preview.your-domain.com/api"
+NEXT_PUBLIC_CLERK_SIGN_IN_URL = "/sign-in"
+NEXT_PUBLIC_CLERK_SIGN_UP_URL = "/sign-up"
+NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL = "/"
+NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL = "/"
+NEXT_PUBLIC_CLERK_AFTER_SIGN_OUT_URL = "/"
+NEXT_PUBLIC_GA_MEASUREMENT_ID = "your-ga-measurement-id"
+
+# IMPORTANT SECURITY NOTE:
+# Sensitive environment variables should be configured in Cloudflare Pages dashboard:
+# - NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY (per environment)
+# - CLERK_SECRET_KEY (per environment - NEVER in this file)
+# - CLERK_WEBHOOK_SIGNING_SECRET (per environment - NEVER in this file)
+# - Any API tokens or database credentials
+# 
+# To set secrets in Cloudflare Pages:
+# 1. Go to Pages dashboard → Your project → Settings → Environment variables
+# 2. Add variables for Production and Preview environments separately
+# 3. Ensure sensitive keys are marked as "Secret" (encrypted)
+# 
+# For webhooks to work, you must add CLERK_WEBHOOK_SIGNING_SECRET:
+# 1. Set up webhook endpoint URL in Clerk Dashboard (https://your-domain.com/api/webhooks/clerk)
+# 2. Copy the webhook signing secret from Clerk Dashboard
+# 3. Add CLERK_WEBHOOK_SIGNING_SECRET as encrypted environment variable in Cloudflare Pages
